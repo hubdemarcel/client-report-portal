@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Report Generated</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Report generated</h1>
+    <p>Excess this quarter: <strong>${{ "%.2f"|format(excess) }}</strong></p>
+    <p>Grand total net worth: <strong>${{ "%.2f"|format(grand_total) }}</strong></p>
+    <ul class="downloads">
+      <li><a href="/download/{{ sacs_filename }}">Download SACS PDF</a></li>
+      <li><a href="/download/{{ tcc_filename }}">Download TCC PDF</a></li>
+    </ul>
+    <p><a href="/">&larr; Generate another report</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Client Report Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Generate Quarterly Client Report</h1>
+    <p class="subtitle">Enter this quarter's figures. SACS and TCC PDFs are generated together.</p>
+
+    <form action="/generate" method="post">
+
+      <fieldset>
+        <legend>Client</legend>
+        <label>Client display name <input name="client_name" required placeholder="The Smith Family"></label>
+        <label>Report date <input type="date" name="report_date" value="{{ today }}"></label>
+        <div class="row">
+          <label>Client 1 name <input name="client1_label" required placeholder="John Smith"></label>
+          <label>Client 1 DOB <input type="date" name="client1_dob"></label>
+          <label>Client 1 SSN last 4 <input name="client1_ssn4" maxlength="4"></label>
+        </div>
+        <div class="row">
+          <label>Client 2 name <input name="client2_label" placeholder="Jane Smith (optional)"></label>
+          <label>Client 2 DOB <input type="date" name="client2_dob"></label>
+          <label>Client 2 SSN last 4 <input name="client2_ssn4" maxlength="4"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>SACS — Cashflow</legend>
+        <div class="row">
+          <label>Client 1 inflow ($/mo) <input type="number" step="0.01" name="client1_inflow" required></label>
+          <label>Client 2 inflow ($/mo) <input type="number" step="0.01" name="client2_inflow"></label>
+          <label>Outflow / agreed budget ($/mo) <input type="number" step="0.01" name="outflow" required></label>
+        </div>
+        <div class="row">
+          <label>Automated transfer day of month <input type="number" name="transfer_day" min="1" max="31" value="1"></label>
+          <label>Floor per account ($) <input type="number" step="0.01" name="floor" value="1000"></label>
+          <label>Insurance deductibles (comma-separated $) <input name="insurance_deductibles" placeholder="1000, 2000, 1000"></label>
+        </div>
+        <div class="row">
+          <label>Private Reserve balance ($) <input type="number" step="0.01" name="private_reserve_balance" required></label>
+          <label>Investment balance ($) <input type="number" step="0.01" name="investment_balance"></label>
+          <label>Investment institution <input name="investment_institution" value="Schwab"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>TCC — Accounts</legend>
+        <p class="hint">One account per line: <code>Label, balance</code> or <code>Label, balance, cash balance</code></p>
+        <div class="row">
+          <label>Client 1 retirement accounts
+            <textarea name="client1_retirement_accounts" rows="4" placeholder="Roth IRA, 11162.47, 316&#10;401k, 45000"></textarea>
+          </label>
+          <label>Client 2 retirement accounts
+            <textarea name="client2_retirement_accounts" rows="4" placeholder="IRA, 26000"></textarea>
+          </label>
+        </div>
+        <div class="row">
+          <label>Non-retirement accounts (incl. joint / SACS bank accounts)
+            <textarea name="non_retirement_accounts" rows="4" placeholder="Joint Brokerage, 50000"></textarea>
+          </label>
+          <label>Liabilities
+            <textarea name="liability_accounts" rows="4" placeholder="Mortgage @ 3.2%, 200000"></textarea>
+          </label>
+        </div>
+        <div class="row">
+          <label>Trust label <input name="trust_label" value="Primary Residence (Zillow estimate)"></label>
+          <label>Trust value ($) <input type="number" step="0.01" name="trust_value"></label>
+        </div>
+      </fieldset>
+
+      <button type="submit">Generate Report</button>
+    </form>
+  </main>
+</body>
+</html>
